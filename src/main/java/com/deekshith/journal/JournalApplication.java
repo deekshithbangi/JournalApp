@@ -17,7 +17,7 @@ public class JournalApplication {
 	}
 
     @Bean
-    public PlatformTransactionManager nameCanBeAnthing(MongoDatabaseFactory dbFactory) {
+    public PlatformTransactionManager nameCanBeAnything(MongoDatabaseFactory dbFactory) {
         return new MongoTransactionManager(dbFactory);
     }
 }
