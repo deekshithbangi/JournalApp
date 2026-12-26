@@ -31,5 +31,4 @@ public class User {
     private List<JournalEntity> journalEntries = new ArrayList<>();
 
     private List<String> roles;
-
 }
