@@ -2,13 +2,13 @@ package com.deekshith.journal.service;
 
 import com.deekshith.journal.entity.User;
 import com.deekshith.journal.respository.UserRepository;
+import lombok.extern.slf4j.Slf4j;
 import org.bson.types.ObjectId;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.security.crypto.password4j.BcryptPassword4jPasswordEncoder;
 import org.springframework.stereotype.Component;
 
 import java.util.Arrays;
@@ -16,11 +16,14 @@ import java.util.List;
 import java.util.Optional;
 
 @Component
+@Slf4j
 public class UserService {
     @Autowired
     private UserRepository userRepository;
 
     private static final PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
+
+    private final Logger logger = LoggerFactory.getLogger(UserService.class);
 
     public boolean saveNewUser(User user) {
        try {
@@ -29,6 +32,14 @@ public class UserService {
            userRepository.save(user);
            return true;
        } catch (Exception e) {
+           log.error("Error Occurred for user: {}", user.getUserName(), e);
+           log.warn("hahahhahahaha");
+           log.info("hahahhahahaha");
+           log.debug("hahahhahahaha");
+//           logger.error("Error Occurred for user: {}", user.getUserName(), e);     // by default only info warn error are enabled only those will get printed in console
+//           logger.info("default info");
+//           logger.debug("havn't configured");
+//           logger.trace("havn't configured");
            return false;
        }
     }
