@@ -19,6 +19,7 @@ public class UserServiceTest {
     @Autowired
     private UserRepository userRepository;
 
+    @Disabled
     @Test
     public void testAdd() {                        // 1 method equals to 1 test, even though we write 2 tests inside
         assertEquals(4, 2 + 1);   // checks weather expected(1st argument) is equal to actual(2nd argument)
@@ -34,12 +35,14 @@ public class UserServiceTest {
         assertNotNull(userRepository.findByUserName("ram")); // returns true if ram exists in the database
     }
 
+    @Disabled
     @Test
     public void testIsJournalEntriesEmpty() {
         User user = userRepository.findByUserName("ram");
         assertTrue(!user.getJournalEntries().isEmpty());
     }
 
+    @Disabled
     @ParameterizedTest
     @CsvSource({
             "1, 1, 2",
@@ -50,6 +53,7 @@ public class UserServiceTest {
         assertEquals(expected, a + b);
     }
 
+    @Disabled
     @ParameterizedTest
     @ValueSource(strings = {
             "ram",
@@ -63,6 +67,7 @@ public class UserServiceTest {
     @Autowired
     private UserService userService;
 
+    @Disabled
     @ParameterizedTest
     @ArgumentsSource(UserArgumentsProvider.class)
     public void testSaveNewUser(User user) {

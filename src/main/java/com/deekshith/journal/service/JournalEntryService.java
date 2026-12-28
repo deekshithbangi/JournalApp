@@ -3,6 +3,7 @@ package com.deekshith.journal.service;
 import com.deekshith.journal.entity.JournalEntity;
 import com.deekshith.journal.entity.User;
 import com.deekshith.journal.respository.JournalEntryRepository;
+import lombok.extern.slf4j.Slf4j;
 import org.bson.types.ObjectId;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -13,6 +14,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Component
+@Slf4j
 public class JournalEntryService {
     @Autowired
     private JournalEntryRepository journalEntryRepository;
@@ -29,7 +31,7 @@ public class JournalEntryService {
             user.getJournalEntries().add(saved);
             userSerivce.saveEntry(user);
         } catch (Exception e) {
-            System.out.println(e);
+            log.error("Error: ", e);
             throw new RuntimeException("An Error occured while the entry", e);
         }
     }
