@@ -18,8 +18,10 @@ target/
 *.iws
 *.iml
 *.ipr
-/htmlReport
-/logs
+htmlReport
+logs
+.sonar/
+src/main/resources/application-secret.properties
 
 ### NetBeans ###
 /nbproject/private/
