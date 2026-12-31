@@ -1,5 +1,6 @@
 package com.deekshith.journal.controller;
 
+import com.deekshith.journal.cache.AppCache;
 import com.deekshith.journal.entity.User;
 import com.deekshith.journal.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,6 +19,9 @@ public class AdminController {
     @Autowired
     private UserService userService;
 
+    @Autowired
+    private AppCache appCache;
+
     @GetMapping("/all-users")
     public ResponseEntity<?> getAllUsers() {
         List<User> all = userService.getAll();
@@ -27,5 +31,10 @@ public class AdminController {
         } else {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }
+    }
+
+    @GetMapping("/clear-app-cache")
+    public void clearAppCache() {
+        appCache.loadSecrets();
     }
 }
